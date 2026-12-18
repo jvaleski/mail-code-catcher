@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --fg: #1f2328; --muted: #57606a; --line: #d0d7de; --bg: #fff; --soft: #f6f8fa;
+    --verified: #188038; --related: #b06000; --mismatch: #c5221f; --unknown: #5f6b7a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9da7b3; --line: #3d444d; --bg: #1f2328; --soft: #2d333b;
+      --verified: #4ac26b; --related: #e3a008; --mismatch: #ff7b72; --unknown: #9da7b3; }
+  }
+  body { width: 380px; margin: 0; padding: 12px; font: 13px/1.45 system-ui, -apple-system, sans-serif; color: var(--fg); background: var(--bg); }
+  h1 { font-size: 14px; margin: 0 0 8px; }
+  h2 { font-size: 12px; margin: 14px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .bar { display: flex; align-items: center; gap: 8px; }
+  .bar span { flex: 1; color: var(--muted); }
+  button { font: inherit; cursor: pointer; border-radius: 6px; padding: 5px 10px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); }
+  .card { border: 1px solid var(--line); border-left: 5px solid var(--tone); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+  .verified { --tone: var(--verified); } .related { --tone: var(--related); } .mismatch { --tone: var(--mismatch); } .unknown { --tone: var(--unknown); }
+  .top { display: flex; align-items: center; gap: 8px; }
+  .code { flex: 1; font: 700 20px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; }
+  .verdict { color: var(--tone); font-weight: 600; margin: 4px 0; }
+  .meta { color: var(--muted); overflow-wrap: anywhere; }
+  .meta b { color: var(--fg); }
+  .empty, .small { color: var(--muted); }
+  .pair { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .pair span { flex: 1; overflow-wrap: anywhere; }
+  label { display: flex; gap: 6px; align-items: flex-start; }
+</style>
+</head>
+<body>
+  <h1>Mail Code Catcher</h1>
+  <div class="bar"><span id="status">Idle</span><button id="check">Check now</button></div>
+
+  <h2>Recent codes</h2>
+  <div id="codes"></div>
+
+  <h2>Settings</h2>
+  <label><input type="checkbox" id="autoRelated"> Also copy automatically when only the sender's name matches the site (domains differ)</label>
+
+  <h2>Trusted sender / site pairs</h2>
+  <div id="trusted"></div>
+
+  <h2>Gmail connection</h2>
+  <div id="diag" class="small"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

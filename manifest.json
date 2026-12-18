@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Mail Code Catcher",
+  "version": "0.1.0",
+  "description": "When a site asks for an emailed sign-in code, reads it from your open Gmail tab, checks the sender against the site, and copies it.",
+  "minimum_chrome_version": "116",
+  "permissions": ["scripting", "storage", "offscreen", "clipboardWrite", "alarms"],
+  "host_permissions": ["https://mail.google.com/*", "http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Mail Code Catcher",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "check-now": {
+      "suggested_key": { "default": "Alt+Shift+C" },
+      "description": "Check Gmail for a code for the current tab"
+    }
+  }
+}
